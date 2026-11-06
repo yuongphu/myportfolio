@@ -1,296 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yuong Phu | Publication & Graphics Designer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #0f1115;
-            --bg-white: #ffffff;
-            --accent-blue: #87CEEB;
-            --text-dark: #111827;
-            --text-dim: #64748b;
-            --border-light: #f1f5f9;
-            --transition-standard: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            /* Shared Texture Variable */
-            --header-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/feTurbulence%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
-                linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), 
-                linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body { 
-            font-family: 'Inter', -apple-system, sans-serif; 
-            background-color: var(--bg-white);
-            color: var(--text-dark);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* --- NAVIGATION (Styled to match Header) --- */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 5%;
-            background-color: var(--bg-dark);
-            background-image: var(--header-texture);
-            background-size: auto, 50px 50px, 50px 50px;
-            background-blend-mode: soft-light;
-            position: sticky; 
-            top: 0; 
-            z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            height: 80px; 
-            transition: var(--transition-standard);
-        }
-
-        /* Glassmorphism effect on scroll */
-        nav.scrolled {
-            background-color: rgba(15, 17, 21, 0.95);
-            backdrop-filter: blur(10px);
-        }
-
-        .nav-brand {
-            text-decoration: none; 
-            color: white; 
-            font-weight: 800; 
-            font-size: 1.1rem; 
-            letter-spacing: -0.02em;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: var(--transition-standard);
-            pointer-events: none;
-        }
-
-        nav.scrolled .nav-brand {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        /* --- HERO SECTION --- */
-        .header-section {
-            background-color: var(--bg-dark);
-            background-image: var(--header-texture);
-            background-size: auto, 50px 50px, 50px 50px;
-            background-blend-mode: soft-light;
-            color: white;
-            padding: 100px 5% 30px 5%; 
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            /* Remove top border if it exists to make it seamless with nav */
-            border-top: none; 
-        }
-
-        .brand-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: fit-content;
-        }
-
-        .main-logo-img {
-            height: clamp(180px, 28vw, 280px); 
-            width: auto;
-            max-width: 95vw;
-            margin-bottom: 25px; 
-        }
-
-        .sub-header { 
-            display: block; 
-            color: var(--accent-blue); 
-            font-size: clamp(1rem, 2.2vw, 1.35rem); 
-            font-weight: 400;
-            font-variant: all-small-caps; 
-            letter-spacing: 0.6em; 
-            margin-right: -0.6em; 
-            line-height: 1.5;
-            text-transform: uppercase;
-        }
-
-        .header-section p { 
-            color: #94a3b8; 
-            max-width: 580px; 
-            margin: 35px auto; 
-            font-size: 1.1rem; 
-            font-weight: 300;
-        }
-
-        .btn-blue { 
-            background-color: var(--accent-blue); 
-            color: var(--bg-dark); 
-            padding: 14px 28px; 
-            border-radius: 6px; 
-            text-decoration: none; 
-            font-weight: 600; 
-            transition: var(--transition-standard); 
-            display: inline-block;
-            margin-bottom: 20px; 
-        }
-
-        /* --- CONTENT AREA --- */
-        .content-container { 
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 80px 5%; 
-        }
-        
-        .section-label { 
-            display: block; 
-            color: var(--accent-blue); 
-            font-size: 0.75rem; 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            letter-spacing: 0.25em; 
-            margin-bottom: 40px; 
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-            margin-bottom: 100px;
-        }
-
-        .project-card {
-            background: #fff;
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 24px;
-            transition: var(--transition-standard);
-            cursor: pointer;
-        }
-
-        .project-card:hover { transform: translateY(-8px); border-color: var(--accent-blue); }
-
-        .project-image-box { 
-            width: 100%; aspect-ratio: 16/9; background: #ffffff; 
-            border-radius: 6px; margin-bottom: 20px; overflow: hidden; 
-            border: 1px solid #f8fafc; display: flex; align-items: center; justify-content: center;
-        }
-        
-        .project-image-box img { width: 85%; height: 85%; object-fit: contain; }
-
-        /* --- SKILLS --- */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 100px; }
-        .skill-item { padding: 40px; border: 1px solid var(--border-light); border-radius: 12px; }
-
-        /* --- LIGHTBOX --- */
-        .lightbox {
-            position: fixed; inset: 0; background: #ffffff; 
-            display: none; justify-content: center; align-items: center; z-index: 2000;
-            opacity: 0; transition: opacity 0.4s ease;
-        }
-        .lightbox.active { display: flex; opacity: 1; }
-        .lightbox-content { width: 90%; height: 80vh; display: flex; justify-content: center; align-items: center; }
-        .lightbox-content img { max-width: 100%; max-height: 100%; object-fit: contain; background: white; padding: 40px; }
-        .lightbox-close { position: fixed; top: 30px; right: 40px; font-size: 2.5rem; cursor: pointer; z-index: 2001; color: var(--text-dark); }
-        .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); padding: 40px; font-size: 3rem; cursor: pointer; z-index: 2005; color: var(--text-dark); }
-
-        footer { padding: 60px 5% 40px 5%; background-color: #fcfdfe; border-top: 1px solid var(--border-light); text-align: center; }
-        .social-links { display: flex; justify-content: center; gap: 30px; }
-        .social-links a { color: var(--text-dark); text-decoration: none; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
-
-        @media (max-width: 768px) { .sub-header { letter-spacing: 0.4em; margin-right: -0.4em; } }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siphu Creative | Independent Publishing</title>
+  <meta name="description" content="Siphu Creative is an independent publishing imprint. Explore Rainy Day Escapes and get to know the imprint behind it.">
+  <meta name="theme-color" content="#f8f5ee">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Siphu Creative">
+  <meta property="og:title" content="Siphu Creative | Independent Publishing">
+  <meta property="og:description" content="Curiosity. Creativity. Discovery. Meet the independent publishing imprint behind Rainy Day Escapes.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="links.js" defer></script>
 </head>
-<body>
-
-    <nav id="mainNav">
-        <a href="#" class="nav-brand">YUONG PHU</a>
-        <a href="mailto:yuong@siphucreative.com" class="btn-blue" style="padding: 8px 16px; font-size: 0.8rem; margin-bottom: 0;">Contact</a>
-    </nav>
-
-    <header class="header-section" id="hero">
-        <div class="brand-container">
-            <img src="mainlogo.svg" alt="Yuong Phu" class="main-logo-img">
-            <span class="sub-header">Publication &<br>Graphics Designer</span>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="wordmark" href="#top"><img src="siphu-logo.png" alt="Siphu Creative" width="1000" height="380"></a>
+    <nav aria-label="Main navigation"><a href="#books">Books</a><a href="#about">About</a><a href="#connect">Connect</a></nav>
+  </header>
+  <main id="main">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">An independent publishing imprint</p>
+        <h1 id="hero-title">Curiosity.<br>Creativity.<br><em>Discovery.</em></h1>
+        <p class="intro">Books that make space for imagination.</p>
+        <a class="action" href="#books">Explore the featured book <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <a class="hero-art" href="#look-inside" aria-label="Look inside Rainy Day Escapes">
+          <img class="hero-page" src="interior-06.jpg" alt="" width="657" height="850">
+          <img class="hero-cover" src="rainy-day-cover.jpg" alt="Rainy Day Escapes cover, showing a warmly lit shop on a rain-soaked street" width="924" height="1200">
+        </a>
+        <figcaption><span>01 / Rainy Day Escapes</span><span>Cover and interior artwork</span></figcaption>
+      </figure>
+    </section>
+    <section class="shell editorial" id="books" aria-labelledby="book-title">
+      <p class="eyebrow"><span>01</span> The bookshelf</p>
+      <article>
+        <p class="eyebrow accent">Featured title</p>
+        <h2 id="book-title">Rainy Day <em>Escapes</em></h2>
+        <p>Settle in, take your time, and let a rainy day make room for a little imagination.</p>
+        <a class="action" data-link="amazon" href="https://www.amazon.com/dp/B0HPNCHQC4">Buy on Amazon <span aria-hidden="true">↗</span></a>
+        <h3 class="eyebrow inside-title" id="look-inside" tabindex="-1">A look inside</h3>
+        <div class="interiors">
+          <figure><img src="cat-at-window.jpg" alt="A cat watching a bird from a window seat on a rainy day" width="850" height="850" loading="lazy"><figcaption>A cat at the rainy window</figcaption></figure>
+          <figure><img src="mountain-retreat.jpg" alt="Hiking boots and a backpack beside a cabin door overlooking a mountain lake" width="850" height="850" loading="lazy"><figcaption>The mountain retreat</figcaption></figure>
         </div>
-        <p>Expertly structured visual systems for educational materials and corporate brand identities.</p>
-        <a href="#work" class="btn-blue">View Portfolio</a>
-    </header>
-
-    <main class="content-container">
-        <span class="section-label" id="work">Selected Work</span>
-        <div class="project-grid">
-            <div class="project-card" data-src="science.svg"><div class="project-image-box"><img src="science.svg" alt="Science"></div><h3>Level D Science</h3><p style="color: var(--text-dim);">Complex Educational Layout Design</p></div>
-            <div class="project-card" data-src="empire.svg"><div class="project-image-box"><img src="empire.svg" alt="Empire"></div><h3>Empire Rolloffs</h3><p style="color: var(--text-dim);">Identity & Brand Strategy</p></div>
-            <div class="project-card" data-src="stprop.svg"><div class="project-image-box"><img src="stprop.svg" alt="STProp"></div><h3>S.T. Properties</h3><p style="color: var(--text-dim);">Real Estate Visual Systems</p></div>
-            <div class="project-card" data-src="rjavier.svg"><div class="project-image-box"><img src="rjavier.svg" alt="RJavier"></div><h3>R. Javier</h3><p style="color: var(--text-dim);">Typography & Custom Identity</p></div>
+      </article>
+      <!-- Add future releases here as articles once titles and availability are confirmed. -->
+    </section>
+    <section class="about-band" id="about" aria-labelledby="about-title">
+      <div class="shell editorial">
+        <p class="eyebrow"><span>02</span> The imprint</p>
+        <div>
+          <h2 id="about-title">About <em>Siphu Creative</em></h2>
+          <p>Siphu Creative is an independent publishing imprint built around curiosity, creativity, and discovery. We make books for the simple pleasure of sitting down with a page and seeing where it takes you.</p>
         </div>
-
-        <span class="section-label">Capabilities</span>
-        <div class="skills-grid">
-            <div class="skill-item"><h3>Publication Design</h3><p>Grid-based layouts for textbooks and reports where information hierarchy is paramount.</p></div>
-            <div class="skill-item"><h3>Visual Identity</h3><p>Scalable logo systems and brand languages that maintain integrity across print and digital.</p></div>
-            <div class="skill-item"><h3>Production</h3><p>Precise vector execution and print-ready technical specs for high-volume manufacturing.</p></div>
-        </div>
-    </main>
-
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" id="closeBtn">&times;</span>
-        <div class="nav-arrow arrow-left" id="prevBtn">&#8249;</div>
-        <div class="lightbox-content"><img src="" id="lightbox-img"></div>
-        <div class="nav-arrow arrow-right" id="nextBtn">&#8250;</div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer" id="connect">
+    <div class="editorial">
+      <p class="eyebrow"><span>03</span> Connect</p>
+      <div>
+        <h2>Find <em>Siphu Creative</em></h2>
+        <ul class="channels">
+          <li><a data-link="pinterest" href="https://www.pinterest.com/siphu_creative/">Pinterest <span aria-hidden="true">↗</span></a></li>
+          <li><a data-link="contact" href="mailto:main@siphucreative.com">Email Siphu Creative <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
     </div>
-
-    <footer>
-        <div class="social-links">
-            <a href="#">LinkedIn</a>
-            <a href="#">Behance</a>
-            <a href="#">Instagram</a>
-        </div>
-        <p style="color: var(--text-dim); font-size: 0.8rem; margin-top: 30px;">&copy; 2026 Yuong Phu. All rights reserved.</p>
-    </footer>
-
-    <script>
-        const nav = document.getElementById('mainNav');
-        const hero = document.getElementById('hero');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) { // Starts effect early for a smoother feel
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-        });
-
-        // LIGHTBOX LOGIC
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const cards = Array.from(document.querySelectorAll('.project-card[data-src]'));
-        const closeBtn = document.getElementById('closeBtn');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        let currentIndex = 0;
-
-        function showImage(index) {
-            currentIndex = index;
-            const src = cards[currentIndex].getAttribute('data-src');
-            lightboxImg.src = src;
-            lightbox.style.display = 'flex';
-            setTimeout(() => lightbox.classList.add('active'), 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        cards.forEach((card, index) => card.addEventListener('click', () => showImage(index)));
-        const closeLightbox = () => {
-            lightbox.classList.remove('active');
-            setTimeout(() => lightbox.style.display = 'none', 400);
-            document.body.style.overflow = 'auto';
-        };
-
-        closeBtn.addEventListener('click', closeLightbox);
-        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); currentIndex = (currentIndex + 1) % cards.length; showImage(currentIndex); });
-        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); currentIndex = (currentIndex - 1 + cards.length) % cards.length; showImage(currentIndex); });
-        lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
-    </script>
+    <div class="colophon"><span>Siphu Creative</span><a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>
